@@ -74,3 +74,12 @@ AURA is an early working prototype. Its desktop interface, local speech recognit
 ## Author
 
 Independent software development project.
+## Running AURA Locally
+
+1. Clone this repository.
+2. Install Python and the required dependencies.
+3. Set up the Vosk speech recognition model.
+4. Run the application from the project directory.
+
+```powershell
+python -m aura
