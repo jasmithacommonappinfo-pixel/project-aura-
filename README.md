@@ -1,83 +1,76 @@
 # Project AURA
+### Artificial Understanding & Response Assistant
 
-AURA is a desktop voice-assistant research prototype built in stages.
+AURA is an independent software development project focused on building a desktop-based AI voice assistant using Python.
 
-## Compatibility
+I started this project to explore how voice recognition, speech output, and AI systems can work together in one application. Rather than relying entirely on external services, I wanted to experiment with a hybrid architecture that combines local processing with the possibility of cloud-based AI.
 
-- Python 3.15 (uses only the Python standard library in this starter)
-- Windows 10/11
-- Tkinter desktop interface
+## What AURA Can Do
 
-This starter intentionally avoids third-party packages so the first setup does not depend on whether audio/AI packages publish Python 3.15 wheels.
+The current version includes:
 
-## 1. Open the correct folder
+- **Desktop Interface:** A simple interface built with Tkinter where users can type messages and interact with AURA.
+- **Voice Recognition:** Uses Vosk to recognize spoken input locally.
+- **Voice Responses:** Uses pyttsx3 to have AURA respond aloud.
+- **Microphone Controls:** Allows users to turn microphone input on and off.
+- **Voice Settings:** Includes mute controls and an option to adjust speaking speed.
+- **Conversation History:** Keeps track of messages during the current session.
 
-Extract this ZIP. In VS Code, use **File → Open Folder** and select the `AURA_Python315` folder (the folder containing `pyproject.toml`).
+## Tools and Technologies
 
-Open **Terminal → New Terminal**. The prompt should end in `AURA_Python315`, not `tests`.
+- Python
+- Tkinter
+- Vosk
+- pyttsx3
+- SoundDevice
+- Git and GitHub
 
-Check:
+## How the Project Works
 
-```powershell
-pwd
-dir
-py -0p
+I organized AURA into separate components so that each part has its own responsibility.
+
+1. **User Input:** Users can communicate through typed messages or voice.
+2. **Speech Recognition:** Vosk converts spoken input into text.
+3. **Response Engine:** Processes messages and maintains the conversation history.
+4. **Voice Output:** AURA displays its response and can read it aloud.
+
+The project currently uses a local demonstration response provider. Connecting an AI model for more natural, context-aware responses is one of the next stages.
+
+## Project Structure
+
+```text
+project-aura/
+├── docs/
+├── src/
+│   └── aura/
+│       ├── app.py
+│       ├── engine.py
+│       ├── providers.py
+│       ├── speech.py
+│       └── __main__.py
+├── tests/
+├── .gitignore
+├── pyproject.toml
+└── README.md
 ```
 
-## 2. Create the virtual environment
+## What I Want to Explore Next
 
-```powershell
-py -3.15 -m venv .venv
-```
+AURA is still a work in progress, and there are several areas I want to develop further:
 
-Activate it:
+- Improving how AURA understands and responds to messages.
+- Connecting a cloud-based AI model.
+- Making speech recognition more reliable.
+- Exploring how the assistant handles interruptions.
+- Measuring response time and speech recognition accuracy.
+- Comparing the advantages and limitations of local and cloud-based processing.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+I also plan to document the development process and use actual testing results to understand where the architecture can be improved.
 
-If PowerShell blocks activation, run these as two separate commands:
+## Current Status
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
-.\.venv\Scripts\Activate.ps1
-```
+AURA is an early working prototype. Its desktop interface, local speech recognition, voice output, and basic conversation history have been implemented. More advanced AI reasoning and research benchmarking are still in development.
 
-You should then see `(.venv)` at the start of the terminal prompt.
+## Author
 
-No `pip install` command is needed for this starter.
-
-## 3. Run AURA
-
-```powershell
-py -3.15 -m aura
-```
-
-You should see the AURA desktop window. Type a message and press Enter or click Send. The starter uses a clearly labeled local placeholder response; it is not connected to an online AI model or microphone yet.
-
-## 4. Run the tests
-
-From the project root:
-
-```powershell
-py -3.15 -m unittest discover -s tests -v
-```
-
-## Current scope
-
-Included:
-- Desktop chat window
-- Message history in the current session
-- Local placeholder response engine
-- Basic unit tests
-- Clean package structure
-
-Not yet included:
-- Microphone capture
-- Speech-to-text
-- Cloud AI connection
-- Text-to-speech
-- Persistent conversation storage
-- Research benchmarking
-
-We will add each feature only after choosing compatible dependencies and testing it independently.
+Independent software development project.
